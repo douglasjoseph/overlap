@@ -3,22 +3,289 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Overlap</title>
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Overlap spots photos and videos of you in your friends’ camera rolls and trades the photos you take of each other. Free beta for iPhone.">
+<meta property="og:title" content="Overlap: get the photos your friends took of you">
+<meta property="og:description" content="No shared albums. No asking for last night’s photos. It just works.">
+<meta property="og:image" content="https://getoverlapped.com/photos/robes.jpg">
+<meta property="og:url" content="https://getoverlapped.com/">
+<meta name="theme-color" content="#FFC53D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='27' y='27' width='68' height='68' rx='19' fill='%23FFC53D'/%3E%3Crect x='5' y='5' width='68' height='68' rx='19' fill='none' stroke='%23FF7A59' stroke-width='10'/%3E%3Crect x='27' y='27' width='68' height='68' rx='19' fill='none' stroke='%23171A2C' stroke-width='10'/%3E%3C/svg%3E">
+
+<title>Overlap — get the photos your friends took of you</title>
+
 </head>
 <body>
-<main>
-<header><a href="./"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="m"><rect x="5" y="5" width="68" height="68" rx="19"/></clipPath></defs><rect x="27" y="27" width="68" height="68" rx="19" fill="#FFC53D" clip-path="url(#m)"/><rect x="5" y="5" width="68" height="68" rx="19" fill="none" stroke="#FF7A59" stroke-width="10"/><rect x="27" y="27" width="68" height="68" rx="19" fill="none" stroke="currentColor" stroke-width="10"/></svg>Overlap</a></header>
-<h1>Your photos of friends go to them. Their photos of you come to you.</h1>
-<p>Overlap finds your friends in your photos, right on your phone, and trades the photos you take of each other.</p>
-<div class="card">
-<h2 style="margin-top: 14px;">Get Overlap</h2>
-<p>Overlap is in public beta on iPhone. Tap below to join through TestFlight, Apple's app for beta testing. If a friend invited you, their connection request will be waiting when you join.</p>
-<p><a class="button" href="https://testflight.apple.com/join/1zbPspt5">Join the beta</a></p>
-<p class="muted">Asked for a code? You don't need one. If you just installed TestFlight, come back here and tap Join the beta again.</p>
-<p class="muted">Questions? Email <a href="mailto:dougjoe@gmail.com">dougjoe@gmail.com</a>.</p>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&amp;family=Inter:wght@400;600;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#171A2C}
+.ov{container-type:inline-size}
+.big{font-size:clamp(44px,7.6cqi,112px);line-height:.95;letter-spacing:-.035em}
+.h2{font-size:clamp(34px,5cqi,68px);line-height:1;letter-spacing:-.03em}
+.row{display:flex;flex-direction:row;gap:clamp(24px,4cqi,64px);align-items:center}
+.col4{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@container (max-width:760px){.row{flex-direction:column;align-items:stretch}.col4{grid-template-columns:repeat(3,1fr)}.hideS{display:none!important}}
+.phone{position:absolute;top:4%;width:42%;aspect-ratio:9/19;background:#0D0C0B;border-radius:13% / 6.2%;padding:2.2%;box-shadow:0 30px 60px rgba(23,26,44,.28);box-sizing:border-box}
+.scr{width:100%;height:100%;border-radius:11% / 5.2%;overflow:hidden;background:#FFF8EC;position:relative}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid3 div{aspect-ratio:1;overflow:hidden}
+/* flying photos */
+@keyframes fly{
+ 0%{left:14%;top:38%;transform:rotate(0) scale(.5);opacity:0}
+ 6%{opacity:1;transform:rotate(-6deg) scale(.8)}
+ 45%{left:39%;top:8%;transform:rotate(14deg) scale(1.12)}
+ 80%{left:63%;top:40%;transform:rotate(-3deg) scale(.7);opacity:1}
+ 88%,100%{left:63%;top:44%;transform:rotate(0) scale(.45);opacity:0}}
+.fly{position:absolute;width:23%;aspect-ratio:4/5;border:5px solid #fff;border-radius:10px;overflow:hidden;box-shadow:0 14px 28px rgba(0,0,0,.25);animation:fly 6s cubic-bezier(.45,.05,.4,1) infinite;opacity:0;z-index:5}
+@keyframes drop{0%,8%{transform:translateY(-130%)}14%,70%{transform:translateY(0)}78%,100%{transform:translateY(-130%)}}
+.banner{animation:drop 6s ease-in-out infinite}
+@keyframes popin{0%,20%{transform:scale(0);opacity:0}28%{transform:scale(1.15);opacity:1}34%,90%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+.pop{animation:popin 6s ease-out infinite;transform-origin:center}
+/* photo wall */
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.wallcol{display:flex;flex-direction:column;gap:14px}
+.wallcol .t{border-radius:18px;overflow:hidden;flex:none}
+.up{animation:up 38s linear infinite}.dn{animation:down 44s linear infinite}.up2{animation:up 30s linear infinite}
+/* marquee */
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marq{animation:slide 20s linear infinite}
+/* face rings */
+@keyframes ring{0%,6%{transform:translate(-50%,-50%) scale(1.8);opacity:0}14%,88%{transform:translate(-50%,-50%) scale(1);opacity:1}96%,100%{opacity:0}}
+.ring{position:absolute;width:13%;aspect-ratio:1;border:4px solid #FFC53D;border-radius:50%;box-shadow:0 0 0 3px rgba(23,26,44,.35);animation:ring 7s ease-out infinite;opacity:0}
+@keyframes tag{0%,10%{transform:translate(-50%,8px);opacity:0}18%,88%{transform:translate(-50%,0);opacity:1}96%,100%{opacity:0}}
+.tag{position:absolute;white-space:nowrap;background:#171A2C;color:#FFF8EC;font-weight:800;font-size:clamp(11px,1.3cqi,16px);padding:6px 12px;border-radius:999px;animation:tag 7s ease-out infinite;opacity:0}
+.tag.me{background:#FFC53D;color:#171A2C}
+@keyframes zap{0%,55%{opacity:0;transform:translateX(-30px)}62%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+.zap{animation:zap 7s ease-out infinite}
+/* dealt cards */
+@keyframes deal{0%,6%{transform:translate(var(--sx),0) rotate(0)}22%,82%{transform:translate(0,0) rotate(var(--r))}96%,100%{transform:translate(var(--sx),0) rotate(0)}}
+.card{animation:deal 8s cubic-bezier(.3,1.4,.5,1) infinite;transition:transform .2s}
+.card:hover{animation-play-state:paused}
+/* LIVE album filling */
+@keyframes fillT{0%{transform:scale(.2);opacity:0}6%{transform:scale(1.08);opacity:1}9%,70%{transform:scale(1);opacity:1}78%,100%{opacity:0;transform:scale(.9)}}
+.lt{aspect-ratio:1;border-radius:12px;overflow:hidden;opacity:0;animation:fillT 10s ease-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.blink{animation:blink 1.4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 14s linear infinite}
+.wig{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.wig:hover{transform:rotate(0) scale(1.06)!important}
+@keyframes stamp{0%,10%{transform:rotate(-14deg) scale(3);opacity:0}16%{transform:rotate(-14deg) scale(.92);opacity:1}20%,86%{transform:rotate(-14deg) scale(1);opacity:1}94%,100%{opacity:0;transform:rotate(-14deg) scale(1)}}
+.stamp{position:absolute;right:14px;top:14px;border:4px solid #E5484D;color:#E5484D;font-weight:800;font-size:22px;letter-spacing:.08em;padding:4px 12px;border-radius:10px;opacity:0;animation:stamp 6s cubic-bezier(.2,1.4,.4,1) infinite;background:rgba(255,248,236,.85)}
+@keyframes shake{0%,14%,22%,100%{transform:translate(0)}16%{transform:translate(-4px,2px)}18%{transform:translate(3px,-2px)}20%{transform:translate(-2px,1px)}}
+.nope{animation:shake 6s linear infinite}
+.chip{display:flex;gap:12px;align-items:flex-start;background:#1E1C1A;border:2px solid #34302C;border-radius:18px;padding:16px 18px;font-size:17px;line-height:1.4;color:#E9DFD2}
+.chip b{color:#FFF8EC;display:block;font-size:19px;margin-bottom:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@container (max-width:760px){.g2,.g4{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.fly,.ring,.tag,.lt,.zap,.stamp{opacity:1}}
+</style>
+
+<div class="ov" style="font-family: Inter, system-ui, sans-serif; color: #171A2C; background: #FFF8EC; overflow: hidden">
+
+<div style="background: #FFC53D; padding: 22px clamp(20px, 4cqi, 56px) clamp(40px,6cqi,90px); position: relative">
+<nav style="max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: Fraunces, serif; font-weight: 800; font-size: 28px; letter-spacing: -0.02em"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><rect x="27" y="27" width="68" height="68" rx="19" fill="#FFF8EC"></rect><rect x="5" y="5" width="68" height="68" rx="19" fill="none" stroke="#FF7A59" stroke-width="10"></rect><rect x="27" y="27" width="68" height="68" rx="19" fill="none" stroke="#171A2C" stroke-width="10"></rect></svg>Overlap</a>
+<a href="#join" style="background: #171A2C; color: #FFF8EC; text-decoration: none; font-weight: 800; font-size: 16px; padding: 14px 22px; border-radius: 999px">Get the beta</a>
+</nav>
+<div class="row" style="max-width: 1240px; margin: clamp(28px,4cqi,56px) auto 0">
+<div style="flex: 1.05; min-width: 0; position: relative">
+<h1 class="big" style="font-family: Fraunces, serif; font-weight: 800; margin: 0">Your friends took great photos of you.<br><span style="display:inline-block;margin-top:.1em;background:#171A2C;color:#FFC53D;padding:.02em .14em .08em;border-radius:.12em;transform:rotate(-1.5deg)">Now you get them.</span></h1>
+<p style="font-size: clamp(18px,1.8cqi,23px); line-height: 1.45; max-width: 520px; margin: 26px 0 32px">Overlap spots photos and videos of you in your friends’ camera rolls and trades the photos you take of each other. No shared albums. No asking for last night’s photos. No more “send me those!” It just works.</p>
+<div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+<a href="#join" style="background: #171A2C; color: #FFF8EC; text-decoration: none; font-weight: 800; font-size: 21px; padding: 20px 34px; border-radius: 999px; box-shadow: 6px 6px 0 #FF7A59">Join the free beta</a>
+<span style="font-weight:600;font-size:16px">iPhone · invite only · free</span>
 </div>
-<footer><a href="privacy/">Privacy policy</a><a href="support/">Help and support</a></footer>
-</main>
+</div>
+<div style="flex: 1; min-width: 0; position: relative; width: 100%; max-width: 600px; margin: 0 auto; aspect-ratio: 1/1.02">
+
+<div class="phone" style="left:0;transform:rotate(-5deg)"><div class="scr"><div style="padding:14% 7% 4%;font-weight:800;font-size:clamp(11px,1.5cqi,17px)">Jen’s camera roll</div><div class="grid3">
+<div><img src="photos/robes.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div><img src="photos/corn.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div><img src="photos/martini.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div><img src="photos/lake.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div><img src="photos/medal.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div><img src="photos/red.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div><img src="photos/picnic.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div><img src="photos/cafe.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div><img src="photos/hats.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div><img src="photos/drinks.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div><img src="photos/baby.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div><img src="photos/selfie.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div><img src="photos/cowboys.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div><img src="photos/street.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div><img src="photos/robes.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+</div></div></div>
+<div class="phone" style="right:0;top:9%;transform:rotate(5deg)"><div class="scr" style="background:#FFF8EC">
+<div class="banner" style="position:absolute;left:5%;right:5%;top:6%;z-index:3;background:rgba(255,255,255,.92);border-radius:14px;padding:8px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.15)"><div style="width:26px;height:26px;border-radius:7px;background:#FFC53D;flex:none;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 100 100" aria-hidden="true"><rect x="27" y="27" width="68" height="68" rx="19" fill="#FFF8EC"></rect><rect x="5" y="5" width="68" height="68" rx="19" fill="none" stroke="#FF7A59" stroke-width="10"></rect><rect x="27" y="27" width="68" height="68" rx="19" fill="none" stroke="#171A2C" stroke-width="10"></rect></svg></div><div style="font-size:clamp(9px,1.05cqi,13px);line-height:1.2"><b>Overlap</b><br>12 new photos of you from Jen</div></div>
+<div style="padding:30% 7% 4%;font-family:Fraunces,serif;font-weight:800;font-size:clamp(14px,2cqi,24px)">From Jen</div><div class="grid3">
+<div class="pop" style="animation-delay:0.00s"><img src="photos/robes.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="pop" style="animation-delay:0.18s"><img src="photos/lake.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="pop" style="animation-delay:0.36s"><img src="photos/corn.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="pop" style="animation-delay:0.54s"><img src="photos/picnic.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="pop" style="animation-delay:0.72s"><img src="photos/red.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="pop" style="animation-delay:0.90s"><img src="photos/cafe.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="pop" style="animation-delay:1.08s"><img src="photos/martini.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="pop" style="animation-delay:1.26s"><img src="photos/hats.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="pop" style="animation-delay:1.44s"><img src="photos/medal.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+</div></div></div>
+<div class="fly" style="animation-delay:0.0s"><img src="photos/robes.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="fly" style="animation-delay:1.5s"><img src="photos/corn.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="fly" style="animation-delay:3.0s"><img src="photos/lake.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="fly" style="animation-delay:4.5s"><img src="photos/martini.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="hideS" style="position:absolute;left:36%;bottom:-2%;width:22%;aspect-ratio:1;z-index:6">
+<svg class="spin" viewBox="0 0 200 200" style="width:100%;height:100%"><defs><path id="cp" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"></path></defs><circle cx="100" cy="100" r="98" fill="#FF7A59"></circle><text font-family="Inter" font-weight="800" font-size="21" letter-spacing="3" fill="#FFF8EC"><textPath href="#cp">FREE BETA ✦ NO CODE NEEDED ✦ </textPath></text></svg>
+<div style="position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(20px,3cqi,40px)">📸</div></div>
+</div></div></div>
+<div style="background:#FF7A59;color:#FFF8EC;transform:rotate(-2deg);margin:-14px -40px 0;padding:18px 0;position:relative;z-index:2;box-shadow:0 8px 0 #171A2C">
+<div class="marq" style="display:flex;white-space:nowrap;width:max-content;font-weight:800;font-size:clamp(20px,2.4cqi,32px);letter-spacing:.02em"><span style="padding:0 22px">NO MORE “SEND ME THOSE PICS”</span><span style="padding:0 22px">✦</span><span style="padding:0 22px">EVERY PHOTO OF YOU</span><span style="padding:0 22px">✦</span><span style="padding:0 22px">FROM EVERYONE WHO WAS THERE</span><span style="padding:0 22px">✦</span><span style="padding:0 22px">NO MORE “SEND ME THOSE PICS”</span><span style="padding:0 22px">✦</span><span style="padding:0 22px">EVERY PHOTO OF YOU</span><span style="padding:0 22px">✦</span><span style="padding:0 22px">FROM EVERYONE WHO WAS THERE</span><span style="padding:0 22px">✦</span><span style="padding:0 22px">NO MORE “SEND ME THOSE PICS”</span><span style="padding:0 22px">✦</span><span style="padding:0 22px">EVERY PHOTO OF YOU</span><span style="padding:0 22px">✦</span><span style="padding:0 22px">FROM EVERYONE WHO WAS THERE</span><span style="padding:0 22px">✦</span><span style="padding:0 22px">NO MORE “SEND ME THOSE PICS”</span><span style="padding:0 22px">✦</span><span style="padding:0 22px">EVERY PHOTO OF YOU</span><span style="padding:0 22px">✦</span><span style="padding:0 22px">FROM EVERYONE WHO WAS THERE</span><span style="padding:0 22px">✦</span></div></div>
+<section style="padding: clamp(70px,9cqi,130px) clamp(20px,4cqi,56px)">
+<div class="row" style="max-width:1240px;margin:0 auto">
+<div style="flex:1;min-width:0;position:relative;max-width:560px;width:100%;margin:0 auto">
+<div class="wig" style="position:relative;aspect-ratio:3/4;border-radius:26px;overflow:hidden;transform:rotate(-2deg);box-shadow:12px 12px 0 #171A2C"><img src="photos/robes.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;">
+<div class="ring" style="left:30.5%;top:50.5%;animation-delay:0.0s"></div>
+<div class="tag me" style="left:30.5%;top:58.0%;animation-delay:0.15s">You</div>
+<div class="ring" style="left:39%;top:42.5%;animation-delay:0.45s"></div>
+<div class="tag" style="left:39%;top:50.0%;animation-delay:0.6s">Ben</div>
+<div class="ring" style="left:55.3%;top:44.5%;animation-delay:0.9s"></div>
+<div class="tag" style="left:55.3%;top:52.0%;animation-delay:1.05s">Kate</div>
+<div class="ring" style="left:64.8%;top:40.5%;animation-delay:1.35s"></div>
+<div class="tag" style="left:64.8%;top:48.0%;animation-delay:1.5s">Mike</div>
+</div>
+<div class="zap" style="position:absolute;right:-4%;bottom:7%;background:#1FB39A;color:#fff;font-weight:800;font-size:clamp(14px,1.6cqi,19px);padding:14px 18px;border-radius:16px;box-shadow:5px 5px 0 #171A2C;transform:rotate(3deg)">✓ Found you. Sending it over.</div>
+</div>
+<div style="flex:1;min-width:0">
+<div style="font-weight:800;color:#FF7A59;letter-spacing:.08em;font-size:15px;margin-bottom:14px">STEP ONE IS ZERO STEPS</div>
+<h2 class="h2" style="font-family:Fraunces,serif;font-weight:800;margin:0 0 22px">It knows it’s you.</h2>
+<p style="font-size:clamp(18px,1.7cqi,22px);line-height:1.5;margin:0 0 18px">Take one selfie. When a friend snaps a photo or video with you in it, Overlap spots you in their camera roll and sends it your way.</p>
+<p style="font-size:clamp(18px,1.7cqi,22px);line-height:1.5;margin:0">And it works both ways: the ones you take of them go to them. Nobody has to remember to share.</p>
+</div></div></section>
+<section style="position:relative;height:clamp(560px,62cqi,760px);overflow:hidden;background:#0D0C0B">
+<div class="col4" style="position:absolute;inset:-20px 14px;opacity:.9">
+<div class="wallcol up"><div class="t" style="aspect-ratio:4/3"><img src="photos/martini.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:9/16"><img src="photos/street.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/corn.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/red.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:4/3"><img src="photos/martini.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:9/16"><img src="photos/street.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/corn.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/red.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div></div>
+<div class="wallcol dn"><div class="t" style="aspect-ratio:3/4"><img src="photos/robes.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:4/3"><img src="photos/drinks.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/lake.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:9/19"><img src="photos/cowboys.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/robes.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:4/3"><img src="photos/drinks.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/lake.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:9/19"><img src="photos/cowboys.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div></div>
+<div class="wallcol up2"><div class="t" style="aspect-ratio:3/4"><img src="photos/picnic.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:4/3"><img src="photos/baby.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/selfie.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/medal.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/picnic.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:4/3"><img src="photos/baby.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/selfie.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/medal.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div></div>
+<div class="wallcol hideS dn"><div class="t" style="aspect-ratio:3/4"><img src="photos/cafe.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/hats.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:4/3"><img src="photos/martini.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/corn.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/cafe.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/hats.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:4/3"><img src="photos/martini.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/corn.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div></div>
+<div class="wallcol hideS up"><div class="t" style="aspect-ratio:3/4"><img src="photos/red.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/lake.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:9/16"><img src="photos/street.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:4/3"><img src="photos/drinks.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/red.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:3/4"><img src="photos/lake.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:9/16"><img src="photos/street.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div><div class="t" style="aspect-ratio:4/3"><img src="photos/drinks.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div></div>
+</div>
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(13,12,11,.8) 0%, rgba(13,12,11,.4) 55%, rgba(13,12,11,.1) 100%)"></div>
+<div style="position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center">
+<div><h2 class="h2" style="font-family:Fraunces,serif;font-weight:800;color:#FFF8EC;margin:0;font-size:clamp(40px,6.4cqi,92px)">Every photo of you.<br><span style="color:#FFC53D">From everyone who was there.</span></h2>
+<p style="color:#E9DFD2;font-size:clamp(17px,1.7cqi,22px);margin:22px auto 0;max-width:560px;line-height:1.45">Dinners, trips, the ranch, the finish line. The good ones were always on someone else’s phone.</p></div></div>
+</section>
+<section style="padding: clamp(70px,9cqi,130px) clamp(20px,4cqi,56px) clamp(50px,6cqi,90px)">
+<div style="max-width:1240px;margin:0 auto">
+<h2 class="h2" style="font-family:Fraunces,serif;font-weight:800;margin:0 0 clamp(36px,5cqi,64px);text-align:center">Three steps. Then nothing to do.</h2>
+<div class="row" style="align-items:stretch">
+<div class="card" style="--r:-4deg;--sx:110%;flex:1;min-width:0;background:#fff;border-radius:22px;padding:14px 14px 24px;box-shadow:8px 8px 0 #171A2C;border:3px solid #171A2C">
+<div style="position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden"><img src="photos/lake.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;"><div style="position:absolute;left:12px;top:12px;width:48px;height:48px;border-radius:50%;background:#FFC53D;border:3px solid #171A2C;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800;font-size:24px">1</div></div>
+<h3 style="font-family:Fraunces,serif;font-weight:800;font-size:clamp(24px,2.3cqi,30px);margin:18px 6px 8px">Join with your number</h3>
+<p style="margin:0 6px;font-size:18px;line-height:1.45">Takes about a minute. One selfie so Overlap knows it’s you.</p></div>
+<div class="card" style="--r:2deg;--sx:0%;flex:1;min-width:0;background:#fff;border-radius:22px;padding:14px 14px 24px;box-shadow:8px 8px 0 #171A2C;border:3px solid #171A2C">
+<div style="position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden"><img src="photos/cafe.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;"><div style="position:absolute;left:12px;top:12px;width:48px;height:48px;border-radius:50%;background:#FF7A59;border:3px solid #171A2C;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800;font-size:24px">2</div></div>
+<h3 style="font-family:Fraunces,serif;font-weight:800;font-size:clamp(24px,2.3cqi,30px);margin:18px 6px 8px">Add your friends</h3>
+<p style="margin:0 6px;font-size:18px;line-height:1.45">Pick people from your contacts. They get an invite by text.</p></div>
+<div class="card" style="--r:-1.5deg;--sx:-110%;flex:1;min-width:0;background:#fff;border-radius:22px;padding:14px 14px 24px;box-shadow:8px 8px 0 #171A2C;border:3px solid #171A2C">
+<div style="position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden"><img src="photos/corn.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;"><div style="position:absolute;left:12px;top:12px;width:48px;height:48px;border-radius:50%;background:#7FD8C9;border:3px solid #171A2C;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800;font-size:24px">3</div></div>
+<h3 style="font-family:Fraunces,serif;font-weight:800;font-size:clamp(24px,2.3cqi,30px);margin:18px 6px 8px">Live your life</h3>
+<p style="margin:0 6px;font-size:18px;line-height:1.45">Photos and videos of you show up on their own. Yours go to them.</p></div>
+</div></div></section>
+<section style="background:#0D0C0B;color:#FFF8EC;padding: clamp(70px,9cqi,130px) clamp(20px,4cqi,56px)">
+<div style="max-width:1240px;margin:0 auto">
+<div class="row" style="align-items:flex-start">
+<div style="flex:1;min-width:0">
+<div style="display:inline-flex;align-items:center;gap:10px;background:#FF7A59;color:#FFF8EC;font-weight:800;padding:8px 16px;border-radius:999px;font-size:16px;letter-spacing:.06em"><span class="blink" style="width:11px;height:11px;border-radius:50%;background:#fff;display:inline-block"></span>OVERLAP LIVE</div>
+<h2 class="h2" style="font-family:Fraunces,serif;font-weight:800;margin:22px 0;color:#FFF8EC">Throwing a party?<br>Going on a trip?<br><span style="color:#FFC53D">Start a LIVE event.</span></h2>
+<p style="font-size:clamp(18px,1.7cqi,22px);line-height:1.5;color:#E9DFD2;max-width:500px;margin:0 0 30px">Everyone you invite gets every photo anyone takes, as it’s taken, whether or not they’re in it. One album for the whole night. Wake up to every angle.</p>
+<div class="g2">
+<div class="chip"><span style="font-size:24px">👯</span><div><b>Up to 20 people</b>Friends or not. Invite anyone by text.</div></div>
+<div class="chip"><span style="font-size:24px">⏱️</span><div><b>Only the hours you pick</b>A night, a weekend, up to two weeks.</div></div>
+<div class="chip"><span style="font-size:24px">⚡</span><div><b>Photos land instantly</b>Everyone sees the same album, live.</div></div>
+<div class="chip"><span style="font-size:24px">✋</span><div><b>Pause or leave any time</b>Your photos, your call.</div></div>
+</div></div>
+<div style="flex:1;min-width:0;width:100%;max-width:560px;margin:0 auto;background:#1E1C1A;border-radius:28px;padding:18px;box-sizing:border-box;border:2px solid #34302C">
+<div style="border-radius:18px;overflow:hidden;position:relative;aspect-ratio:16/9;margin-bottom:14px"><img src="photos/red.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;">
+<div style="position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.75))"></div>
+<div style="position:absolute;left:16px;bottom:12px;right:16px;display:flex;justify-content:space-between;align-items:flex-end">
+<div><div style="font-weight:800;font-size:13px;letter-spacing:.08em;color:#FF7A59"><span class="blink">●</span> LIVE · ENDS 2 AM</div><b style="font-family:Fraunces,serif;font-size:clamp(22px,2.4cqi,30px)">Fireworks Night 🎆</b></div>
+<div style="font-weight:800;font-size:14px;text-align:right">214 photos<br>9 people</div></div></div>
+<div style="display:flex;gap:6px;margin:0 2px 14px">
+<div style="width:38px;height:38px;border-radius:50%;overflow:hidden;border:2.5px solid #1FB39A;flex:none"><img src="photos/robes.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div style="width:38px;height:38px;border-radius:50%;overflow:hidden;border:2.5px solid #1FB39A;flex:none"><img src="photos/corn.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div style="width:38px;height:38px;border-radius:50%;overflow:hidden;border:2.5px solid #34302C;flex:none"><img src="photos/martini.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div style="width:38px;height:38px;border-radius:50%;overflow:hidden;border:2.5px solid #1FB39A;flex:none"><img src="photos/lake.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div style="width:38px;height:38px;border-radius:50%;overflow:hidden;border:2.5px solid #1FB39A;flex:none"><img src="photos/cafe.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div style="width:38px;height:38px;border-radius:50%;overflow:hidden;border:2.5px solid #34302C;flex:none"><img src="photos/red.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div style="width:38px;height:38px;border-radius:50%;overflow:hidden;border:2.5px solid #1FB39A;flex:none"><img src="photos/hats.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div style="width:38px;height:38px;border-radius:50%;border:2px dashed #6B645C;display:grid;place-items:center;color:#B9AFA3;font-size:20px">+</div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+<div class="lt" style="animation-delay:0.00s;border-radius:8px"><img src="photos/red.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:0.45s;border-radius:8px"><img src="photos/picnic.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:0.90s;border-radius:8px"><img src="photos/corn.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:1.35s;border-radius:8px"><img src="photos/martini.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:1.80s;border-radius:8px"><img src="photos/robes.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:2.25s;border-radius:8px"><img src="photos/cowboys.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:2.70s;border-radius:8px"><img src="photos/lake.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:3.15s;border-radius:8px"><img src="photos/drinks.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:3.60s;border-radius:8px"><img src="photos/hats.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:4.05s;border-radius:8px"><img src="photos/medal.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:4.50s;border-radius:8px"><img src="photos/cafe.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:4.95s;border-radius:8px"><img src="photos/selfie.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:5.40s;border-radius:8px"><img src="photos/street.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:5.85s;border-radius:8px"><img src="photos/baby.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:6.30s;border-radius:8px"><img src="photos/red.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+<div class="lt" style="animation-delay:6.75s;border-radius:8px"><img src="photos/picnic.jpg" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></div>
+</div></div></div></div></section>
+<section style="padding: clamp(70px,9cqi,130px) clamp(20px,4cqi,56px) 0">
+<div style="max-width:1240px;margin:0 auto">
+<h2 class="h2" style="font-family:Fraunces,serif;font-weight:800;margin:0 0 12px;text-align:center">What Overlap won’t do.</h2>
+<p style="text-align:center;font-size:clamp(18px,1.7cqi,22px);margin:0 auto clamp(36px,5cqi,56px);max-width:620px;line-height:1.45">Sharing automatically only works if you can trust what gets shared. So there are hard lines.</p>
+<div class="g4">
+<div class="nope" style="animation-delay:0.0s;position:relative;background:#fff;border:3px solid #171A2C;border-radius:22px;padding:24px 22px 26px;box-shadow:7px 7px 0 #171A2C">
+<div style="font-size:46px;line-height:1">🔞</div>
+<div class="stamp" style="animation-delay:0.0s">NOPE</div>
+<h3 style="font-family:Fraunces,serif;font-weight:800;font-size:clamp(24px,2.3cqi,30px);margin:18px 0 8px">No nudity.</h3>
+<p style="margin:0;font-size:18px;line-height:1.45">Photos that look explicit are never sent. Not automatically, not ever.</p></div>
+<div class="nope" style="animation-delay:1.5s;position:relative;background:#fff;border:3px solid #171A2C;border-radius:22px;padding:24px 22px 26px;box-shadow:7px 7px 0 #171A2C">
+<div style="font-size:46px;line-height:1">🪪</div>
+<div class="stamp" style="animation-delay:1.5s">NOPE</div>
+<h3 style="font-family:Fraunces,serif;font-weight:800;font-size:clamp(24px,2.3cqi,30px);margin:18px 0 8px">No documents.</h3>
+<p style="margin:0;font-size:18px;line-height:1.45">IDs, receipts and screenshots with writing stay on your phone.</p></div>
+<div class="nope" style="animation-delay:3.0s;position:relative;background:#fff;border:3px solid #171A2C;border-radius:22px;padding:24px 22px 26px;box-shadow:7px 7px 0 #171A2C">
+<div style="font-size:46px;line-height:1">🙅</div>
+<div class="stamp" style="animation-delay:3.0s">NOPE</div>
+<h3 style="font-family:Fraunces,serif;font-weight:800;font-size:clamp(24px,2.3cqi,30px);margin:18px 0 8px">No strangers.</h3>
+<p style="margin:0;font-size:18px;line-height:1.45">Photos only go to friends you’ve both said yes to, or to guests at an event you joined.</p></div>
+<div class="nope" style="animation-delay:4.5s;position:relative;background:#fff;border:3px solid #171A2C;border-radius:22px;padding:24px 22px 26px;box-shadow:7px 7px 0 #171A2C">
+<div style="font-size:46px;line-height:1">🎛️</div>
+<div class="stamp" style="animation-delay:4.5s">NOPE</div>
+<h3 style="font-family:Fraunces,serif;font-weight:800;font-size:clamp(24px,2.3cqi,30px);margin:18px 0 8px">No losing control.</h3>
+<p style="margin:0;font-size:18px;line-height:1.45">Turn off auto-share, remove a friend, or leave an event whenever you want.</p></div>
+</div>
+<p style="text-align:center;margin:34px 0 0;font-size:18px"><a href="privacy/" style="font-weight:800">Read our privacy promise →</a></p>
+</div></section>
+<section id="join" style="padding: clamp(70px,9cqi,130px) clamp(20px,4cqi,56px)">
+<div style="max-width:1000px;margin:0 auto;text-align:center">
+<h2 class="h2" style="font-family:Fraunces,serif;font-weight:800;margin:0 0 12px">Get in. Three taps.</h2>
+<p style="font-size:20px;margin:0 0 40px"><b style="background:#FFC53D;padding:2px 10px;border-radius:8px">No code needed.</b> If TestFlight asks for one, just tap Join again.</p>
+<div class="row" style="align-items:stretch;margin-bottom:44px;text-align:left">
+<div class="wig" style="flex:1;min-width:0;background:#fff;border:3px solid #171A2C;border-radius:20px;padding:22px;transform:rotate(-2deg);box-shadow:6px 6px 0 #171A2C"><div style="font-family:Fraunces,serif;font-weight:800;font-size:44px;color:#FF7A59;line-height:1">1</div><p style="margin:10px 0 0;font-size:19px;line-height:1.4;font-weight:600">Tap “Join the beta” on your iPhone.</p></div>
+<div class="wig" style="flex:1;min-width:0;background:#fff;border:3px solid #171A2C;border-radius:20px;padding:22px;transform:rotate(1.5deg);box-shadow:6px 6px 0 #171A2C"><div style="font-family:Fraunces,serif;font-weight:800;font-size:44px;color:#FF7A59;line-height:1">2</div><p style="margin:10px 0 0;font-size:19px;line-height:1.4;font-weight:600">If Apple asks you to install TestFlight, do it, then come back and tap Join again.</p></div>
+<div class="wig" style="flex:1;min-width:0;background:#fff;border:3px solid #171A2C;border-radius:20px;padding:22px;transform:rotate(-1deg);box-shadow:6px 6px 0 #171A2C"><div style="font-family:Fraunces,serif;font-weight:800;font-size:44px;color:#FF7A59;line-height:1">3</div><p style="margin:10px 0 0;font-size:19px;line-height:1.4;font-weight:600">Open Overlap and sign in with your phone number.</p></div>
+</div>
+<a href="https://testflight.apple.com/join/1zbPspt5" style="display:inline-block;background:#171A2C;color:#FFF8EC;text-decoration:none;font-weight:800;font-size:24px;padding:24px 44px;border-radius:999px;box-shadow:7px 7px 0 #FF7A59">Join the beta</a>
+</div></section>
+<footer style="background:#0D0C0B;color:#D9CFC2;padding:44px clamp(20px,4cqi,56px)">
+<div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;font-size:16px">
+<div style="display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:800;font-size:22px;color:#F4EDE3"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><rect x="27" y="27" width="68" height="68" rx="19" fill="#FFC53D"></rect><rect x="5" y="5" width="68" height="68" rx="19" fill="none" stroke="#FF7A59" stroke-width="10"></rect><rect x="27" y="27" width="68" height="68" rx="19" fill="none" stroke="#F4EDE3" stroke-width="10"></rect></svg>Overlap</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px"><a href="mailto:help@getoverlapped.com" style="color:#F4EDE3">help@getoverlapped.com</a><a href="privacy/" style="color:#F4EDE3">Privacy</a><a href="support/" style="color:#F4EDE3">Help</a></div>
+<div>© 2026 Austere Moose</div></div></footer>
+</div>
+
+
 </body>
 </html>
